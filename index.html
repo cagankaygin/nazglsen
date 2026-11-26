@@ -166,11 +166,48 @@ input[type=date],input[type=number],input[type=text],input[type=password],select
 @media(prefers-reduced-motion:reduce){
  .tab.active{animation:none}
 }
+
+/* A little extra softness, without changing layout or readability */
+.brandMark{
+ border-radius:17px;
+ background:linear-gradient(145deg,#62415f,#3b2a49);
+ box-shadow:0 5px 20px #d7a2bc1c,inset 0 1px #fff4;
+ font-size:25px;
+}
+.brand h1{letter-spacing:-.035em}
+.brand .sub{color:#d4b9cd}
+.version{background:#d7a2bc0d}
+.hero{
+ box-shadow:0 13px 36px #0b071629, inset 0 1px #f5d9eb0c;
+}
+.heroEmblem{
+ background:linear-gradient(150deg,#d7a2bc1d,#cbb8ed14);
+ border-color:#ebc8dc77;
+ box-shadow:0 6px 22px #d7a2bc15;
+}
+.hero .big{
+ background:linear-gradient(115deg,#fff2f8,#e8bcd4 85%);
+ background-clip:text;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+}
+.panel:not(.hero){box-shadow:0 9px 27px #110a1c20,inset 0 1px #f4dfea06}
+.sectionIntro h2{letter-spacing:-.035em}
+.sectionIntro .overline{letter-spacing:.17em}
+button.primary{background:linear-gradient(120deg,#d7a2bc,#ddafce)}
+button.primary:hover:not(:disabled){background:linear-gradient(120deg,#eac0d4,#e8c4df)}
+.tabs button.active{box-shadow:inset 0 -2px #d7a2bc75}
+.days button.active{box-shadow:inset 0 0 0 1px #d7a2bc14}
+.task.done{box-shadow:inset 3px 0 #d7a2bc70}
+@media(max-width:680px){
+ .brandMark{font-size:22px;border-radius:14px}
+ .hero{box-shadow:0 9px 25px #0b071625}
+}
 </style>
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">✦</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.50</span></div><p class="sub">Her gün biraz daha güçlü.</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">✿</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.50</span></div><p class="sub">Her gün biraz daha güçlü.</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki boş gün biletine 3.000 XP</small><span class="pill">🎟️ 3.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 
